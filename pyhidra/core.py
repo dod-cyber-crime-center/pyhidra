@@ -105,6 +105,7 @@ def _setup_project(
         loader: Optional[Union[str, JClass]] = None
 ) -> Tuple["GhidraProject", "Program"]:
     from ghidra.base.project import GhidraProject
+    from ghidra.util.exception import NotFoundException
     from java.lang import ClassLoader
     from java.io import IOException
     if binary_path is not None:
@@ -138,7 +139,7 @@ def _setup_project(
         if binary_path is not None:
             if project.getRootFolder().getFile(binary_path.name):
                 program = project.openProgram("/", binary_path.name, False)
-    except IOException:
+    except (IOException, NotFoundException):
         project = GhidraProject.createProject(project_location, project_name, False)
 
     # NOTE: GhidraProject.importProgram behaves differently when a loader is provided
