@@ -19,7 +19,9 @@ Pyhidra was initially developed for use with Dragodis and is designed to be inst
 
 ```console
 pip install pyhidra
+
 ```
+
 ### Enabling the Ghidra User Interface Plugin
 
 1. Run `pyhidraw` from a terminal of your choice.
@@ -42,9 +44,7 @@ python -m pyhidra.install_desktop
 
 On windows, this will install a shortcut file on the user's desktop. On linux, this will create an entry 
 that can be found in the applications launcher. On mac this will create an entry that can be found in 
-the Launchpad.
-
-
+the Launchpad. 
 To remove, run the following:
 
 ```console
@@ -59,7 +59,6 @@ If pyhidra is planned to be used in a multiprocessing deployed server, the follo
 python -m pyhidra.install_plugins
 ```
 
-
 ### Manual Plugin Uninstallation
 
 If a plugin is misbehaving, the plugin can be manually uninstalled to allow recompilation on the next startup of pyhidra's launcher.
@@ -68,9 +67,7 @@ If a plugin is misbehaving, the plugin can be manually uninstalled to allow reco
 python -m pyhidra.uninstall_plugin pyhidra
 ```
 
-
 ## Usage
-
 
 ### Raw Connection
 
@@ -128,7 +125,6 @@ setup(
 )
 ```
 
-
 Then we create the target function.
 This function will be called every time a user starts a pyhidra launcher.
 In the same fashion, another entry point `pyhidra.pre_launch` may be registered and will be called after Ghidra and all
@@ -156,7 +152,6 @@ def setup(launcher):
     )
     launcher.install_plugin(source_path, details)  # install plugin (if not already)
 ```
-
 
 ### Analyze a File
 
@@ -203,7 +198,6 @@ import pyhidra
 with pyhidra.open_program("binary_file.exe", project_name="EXAM_231", project_location=r"C:\exams\231") as flat_api:
     ...
 ```
-
 
 ### Run a Script
 
